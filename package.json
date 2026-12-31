@@ -8,12 +8,18 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "npm run build && node scripts/check.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "prep:deploy": "node scripts/prep-deploy.mjs",
+    "deploy": "npm run prep:deploy && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.4.13",
     "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.177.0"
   }
 }

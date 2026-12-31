@@ -39,7 +39,8 @@ function walk(dir) {
 }
 
 const files = walk(DIST);
-const htmlFiles = files.filter((f) => f.endsWith('.html'));
+// PWA files under net-social/app/ use relative refs resolved against their own base
+const htmlFiles = files.filter((f) => f.endsWith('.html') && !relative(DIST, f).startsWith('net-social/app/'));
 
 // 1. Internal links + assets in every HTML file
 for (const file of htmlFiles) {
