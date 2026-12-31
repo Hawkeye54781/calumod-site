@@ -17,7 +17,7 @@ const features = [
   {
     icon: 'history',
     title: 'Round-robin leagues',
-    body: 'Strava-style leagues with start and end dates and tables. Players join before the start, then record matches while the league is active.',
+    body: 'Leagues with start and end dates and tables. Players join before the start, then record matches while the league is active.',
   },
   {
     icon: 'globe',
@@ -63,7 +63,7 @@ const features = [
           <h1 id="ranker-title" class="font-display text-[26px] leading-[1.2] text-red sm:text-[34px]">
             Net Ranker
           </h1>
-          <p class="max-w-prose text-[15px] leading-[22px] text-ink sm:text-base sm:leading-6">
+          <p class="max-w-prose text-[16px] leading-[24px] text-ink">
             Local-first, account-free ladder and round-robin leagues for tennis and racket sports.
           </p>
         </div>
@@ -85,7 +85,7 @@ const features = [
       </dl>
 
       <div class="flex flex-col items-start gap-2">
-        <a href="/apps/" class="btn btn-quiet">
+        <a href="/#apps" class="btn btn-quiet">
           <Icon name="arrow-left" size={16} />
           <span>Back to apps</span>
         </a>
@@ -103,7 +103,7 @@ const features = [
               <Icon name={f.icon} size={18} />
             </span>
             <h3 class="text-[16px] font-bold leading-6 text-ink">{f.title}</h3>
-            <p class="text-[14px] leading-[22px] text-ink-2">{f.body}</p>
+            <p class="text-[15px] leading-[23px] text-ink-2">{f.body}</p>
           </article>
         ))
       }
@@ -117,10 +117,10 @@ const features = [
           <Icon name="timer" size={18} />
         </span>
         <div class="flex flex-col gap-1">
-          <h2 id="status-heading" class="text-[16px] font-bold leading-6 text-ink">Still in the workshop</h2>
-          <p class="max-w-prose text-[14px] leading-[22px] text-ink-2">
-            The ladder, league, sync and device-transfer code is written and covered by tests in
-            the repo. There is no public release or store listing yet — no release date to promise.
+          <h2 id="status-heading" class="text-[16px] font-bold leading-6 text-ink">Still in development</h2>
+          <p class="max-w-prose text-[15px] leading-[23px] text-ink-2">
+            The core app is written and covered by tests in the repo. There is no public release or
+            store listing yet, and no release date to promise.
           </p>
         </div>
       </div>

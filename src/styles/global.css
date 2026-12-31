@@ -42,6 +42,7 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -153,7 +154,7 @@
     box-shadow: none;
   }
   .btn-sm {
-    min-height: 40px;
+    min-height: 44px;
     padding: 8px 12px;
     font-size: 13px;
   }
@@ -285,7 +286,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 10px;
+    min-height: 36px;
+    padding: 8px 10px;
     border: 2px solid transparent;
     border-radius: 8px;
     font-family: var(--font-display);
@@ -334,7 +336,7 @@
   }
   .legal p,
   .legal li {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.65;
     color: var(--color-ink-2);
   }

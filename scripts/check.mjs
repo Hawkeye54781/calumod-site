@@ -11,7 +11,6 @@ const DEPLOY_TIME_PATHS = new Set(['/net-social/app/']);
 
 const expectedFiles = [
   'index.html',
-  'apps/index.html',
   'net-social/index.html',
   'net-ranker/index.html',
   'privacy/index.html',
@@ -73,8 +72,8 @@ const forbidden = [
   'Northwall',
   'Kestrel',
   '99.94',
-  'linkedin.com',
   'Open for Freelance',
+  'Starter Lab',
 ];
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
@@ -86,7 +85,7 @@ for (const file of htmlFiles) {
 // 3. Required product links and privacy disclosures
 const read = (p) => readFileSync(join(DIST, p), 'utf8');
 const home = read('index.html');
-for (const url of ['https://github.com/Hawkeye54781', 'https://ko-fi.com/calumod21', '/privacy/']) {
+for (const url of ['https://github.com/Hawkeye54781', 'https://www.linkedin.com/in/calum-o-donoghue-5988a567/', 'https://ko-fi.com/calumod21', '/privacy/']) {
   if (!home.includes(url)) errors.push(`index.html: missing required link ${url}`);
 }
 const social = read('net-social/index.html');

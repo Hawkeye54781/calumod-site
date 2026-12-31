@@ -1,4 +1,4 @@
-# calumod.ie — Starter Lab
+# calumod.ie — Calum O'Donoghue portfolio
 
 Personal site for Calum O'Donoghue: a living CV plus the home of **Net Social** and
 **Net Ranker**. Static Astro + Tailwind 4, no JS framework, no analytics, no cookies.
@@ -7,8 +7,7 @@ Personal site for Calum O'Donoghue: a living CV plus the home of **Net Social** 
 
 | Route | What it is |
 | --- | --- |
-| `/` | Starter Lab home: trainer card, three starter capsules, about |
-| `/apps/` | All apps and experiments — Net Social, Net Rank Builder, Net Ranker, Avenue GP, Storm UI |
+| `/` | Home: trainer card, the three apps in one list, other projects, about |
 | `/net-social/` | Net Social product page (links to the PWA at `/net-social/app/` and the Android closed test) |
 | `/net-ranker/` | Net Ranker coming-soon page |
 | `/privacy/` | Net Social privacy policy |

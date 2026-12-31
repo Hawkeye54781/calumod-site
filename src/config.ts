@@ -4,11 +4,12 @@ export const SITE_URL = 'https://calumod.ie';
 
 export const site = {
   name: "Calum O'Donoghue",
-  brand: 'Starter Lab',
-  title: "Calum O'Donoghue — Starter Lab",
+  brand: "Calum O'Donoghue",
+  title: "Calum O'Donoghue — software engineer",
   description:
     "Software engineer building offline-first, account-free apps: Net Social, Net Ranker and Net Rank Builder.",
   github: 'https://github.com/Hawkeye54781',
+  linkedin: 'https://www.linkedin.com/in/calum-o-donoghue-5988a567/',
   kofi: 'https://ko-fi.com/calumod21',
 };
 
@@ -22,56 +23,22 @@ export const links = {
 };
 
 export const nav = [
-  { label: 'Apps', short: 'Apps', href: '/apps/' },
+  { label: 'Apps', short: 'Apps', href: '/#apps' },
   { label: 'Net Social', short: 'Social', href: '/net-social/' },
   { label: 'Net Ranker', short: 'Ranker', href: '/net-ranker/' },
 ];
 
-export const starters = [
-  {
-    num: '#001',
-    capsule: 'grass',
-    pill: 'Grass · Apps',
-    icon: 'leaf',
-    title: 'Apps Built',
-    body: 'Small apps for phones and the web — built to work offline, with no account where none is needed.',
-    action: 'Inspect apps',
-    href: '/apps/',
-    img: '/images/capsule-grass.jpg',
-    alt: 'Grass-type emerald capsule representing the apps list',
-    tone: 'green',
-  },
-  {
-    num: '#002',
-    capsule: 'water',
-    pill: 'Water · Live',
-    icon: 'droplet',
-    title: 'Net Social',
-    body: 'A free rotating-doubles scheduler for social tennis nights. Works offline, no account, no ads.',
-    action: 'Open Net Social',
-    href: '/net-social/',
-    img: '/images/capsule-water.jpg',
-    alt: 'Water-type sapphire capsule representing Net Social',
-    tone: 'blue',
-  },
-  {
-    num: '#003',
-    capsule: 'fire',
-    pill: 'Fire · Soon',
-    icon: 'flame',
-    title: 'Net Ranker',
-    body: 'Local-first, account-free ladder and round-robin leagues for tennis and racket sports. Coming soon.',
-    action: "See what's coming",
-    href: '/net-ranker/',
-    img: '/images/capsule-fire.jpg',
-    alt: 'Fire-type ruby capsule representing Net Ranker',
-    tone: 'red',
-  },
-] as const;
+
 
 export const apps = [
   {
     slug: 'net-social',
+    num: '#001',
+    capsule: 'water',
+    icon: 'droplet',
+    pill: 'Water · Free',
+    img: '/images/capsule-water.jpg',
+    alt: 'Water-type sapphire capsule representing Net Social',
     name: 'Net Social',
     tag: 'Tennis · Web PWA + Android',
     status: 'Live',
@@ -84,6 +51,12 @@ export const apps = [
   },
   {
     slug: 'net-rank-builder',
+    num: '#002',
+    capsule: 'grass',
+    icon: 'leaf',
+    pill: 'Grass · Live',
+    img: '/images/capsule-grass.jpg',
+    alt: 'Grass-type emerald capsule representing Net Rank Builder',
     name: 'Net Rank Builder',
     tag: 'Club tennis · Web app',
     status: 'Live',
@@ -97,6 +70,12 @@ export const apps = [
   },
   {
     slug: 'net-ranker',
+    num: '#003',
+    capsule: 'fire',
+    icon: 'flame',
+    pill: 'Fire · Soon',
+    img: '/images/capsule-fire.jpg',
+    alt: 'Fire-type ruby capsule representing Net Ranker',
     name: 'Net Ranker',
     tag: 'Racket sports · Android + web',
     status: 'Coming soon',
@@ -109,7 +88,7 @@ export const apps = [
   },
 ] as const;
 
-// Smaller things in the lab — kept separate from the three product cards.
+// Other projects — kept separate from the three product cards.
 export const moreWork = [
   {
     name: 'Avenue GP',
@@ -132,7 +111,7 @@ export const socialFeatures = [
   {
     icon: 'users',
     title: 'Regulars remembered',
-    body: 'Sitting-out players come back in next round and match counts stay level. Tap a name from a past session to add them again.',
+    body: 'Players from past sessions are remembered as one-tap chips, so regulars do not need to be typed in again.',
   },
   {
     icon: 'wifi-off',

@@ -12,7 +12,7 @@ import { links, site, socialFeatures } from '../../config';
   <section aria-labelledby="social-title">
     <div class="card flex flex-col gap-4 p-4 sm:p-5">
       <div class="flex items-center justify-between gap-3">
-        <span class="num">#002</span>
+        <span class="num">#001</span>
         <span class="pill pill-blue">
           <Icon name="droplet" size={14} />
           Free · Offline · No account
@@ -31,7 +31,7 @@ import { links, site, socialFeatures } from '../../config';
           <h1 id="social-title" class="font-display text-[26px] leading-[1.2] text-blue sm:text-[34px]">
             Net Social
           </h1>
-          <p class="max-w-prose text-[15px] leading-[22px] text-ink sm:text-base sm:leading-6">
+          <p class="max-w-prose text-[16px] leading-[24px] text-ink">
             Fair rotating doubles for social tennis nights — free, offline and account-free.
           </p>
         </div>
@@ -52,8 +52,8 @@ import { links, site, socialFeatures } from '../../config';
         </div>
       </dl>
 
-      <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <a href={links.netSocialApp} class="btn btn-green flex-1">
+      <div class="flex flex-col gap-2 sm:flex-row">
+        <a href={links.netSocialApp} class="btn btn-green sm:flex-[2]">
           <Icon name="smartphone" size={18} />
           <span>Open Net Social</span>
           <Icon name="arrow-right" size={16} />
@@ -62,27 +62,30 @@ import { links, site, socialFeatures } from '../../config';
           href={links.netSocialGroup}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-blue flex-1"
+          class="btn btn-blue sm:flex-1"
         >
           <span>Join the Android closed test</span>
           <Icon name="arrow-up-right" size={16} />
           <span class="sr-only">(opens in a new tab)</span>
         </a>
-        <a href={site.kofi} target="_blank" rel="noopener noreferrer" class="btn btn-red flex-1">
-          <Icon name="coffee" size={18} />
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p class="text-[14px] leading-5 text-ink-2">Free on web and Android · No account needed</p>
+        <a href={site.kofi} target="_blank" rel="noopener noreferrer" class="btn btn-quiet btn-sm">
+          <Icon name="coffee" size={15} />
           <span>Support on Ko-fi</span>
           <span class="sr-only">(opens in a new tab)</span>
         </a>
       </div>
 
-      <div class="flex flex-col gap-2 rounded-lg border border-edge bg-panel-2 p-3 text-[13px] leading-5 text-ink-2">
+      <div class="flex flex-col gap-2 rounded-lg border border-edge bg-panel-2 p-3 text-[15px] leading-[23px] text-ink-2">
         <p>
-          <strong class="font-semibold text-ink">On the web:</strong> the app opens at
-          <span class="text-blue">/net-social/app/</span> — use your browser menu to install it to your
-          home screen (Add to Home Screen / Install app).
+          <strong class="font-semibold text-ink">On the web:</strong> the app opens at{' '}
+          <span class="text-blue">/net-social/app/</span> — use your browser's Install app or Add to Home
+          Screen option to install it.
         </p>
         <p>
-          <strong class="font-semibold text-ink">On Android:</strong> join the Google Group, then
+          <strong class="font-semibold text-ink">On Android:</strong> join the Google Group, then{' '}
           <a
             href={links.netSocialOptIn}
             target="_blank"
@@ -108,7 +111,7 @@ import { links, site, socialFeatures } from '../../config';
               <Icon name={f.icon} size={18} />
             </span>
             <h3 class="text-[16px] font-bold leading-6 text-ink">{f.title}</h3>
-            <p class="text-[14px] leading-[22px] text-ink-2">{f.body}</p>
+            <p class="text-[15px] leading-[23px] text-ink-2">{f.body}</p>
           </article>
         ))
       }
@@ -124,10 +127,10 @@ import { links, site, socialFeatures } from '../../config';
           <h3 class="text-[18px] font-bold text-ink">Base app</h3>
           <span class="pill pill-green">Free</span>
         </div>
-        <p class="text-[15px] leading-[23px] text-ink-2">
+        <p class="text-[16px] leading-[24px] text-ink-2">
           Rotating doubles with no sign-in, no ads, no subscription and no tracking.
         </p>
-        <ul class="flex flex-col gap-2 text-[14px] leading-[21px] text-ink-2">
+        <ul class="flex flex-col gap-2 text-[15px] leading-[23px] text-ink-2">
           <li class="flex gap-2">
             <Icon name="check" size={17} class="mt-0.5 shrink-0 text-green" />
             <span>Rotating doubles: fill every court, top up or swap players, mark a court finished</span>
@@ -148,20 +151,20 @@ import { links, site, socialFeatures } from '../../config';
           <h3 class="text-[18px] font-bold text-ink">Skill grading</h3>
           <span class="pill pill-blue">€1.99 one-time</span>
         </div>
-        <p class="text-[15px] leading-[23px] text-ink-2">
+        <p class="text-[16px] leading-[24px] text-ink-2">
           An optional add-on that lets you grade players 1–3 to keep courts balanced. It is a
-          one-time purchase, not a subscription — in the Android app it is handled through Google
-          Play Billing.
+          one-time purchase, not a subscription — handled by Stripe Checkout on the web and Google
+          Play Billing on Android.
         </p>
         <div class="mt-auto flex items-start gap-2 rounded-lg border border-edge bg-panel-2 p-3">
           <Icon name="flame" size={17} class="mt-0.5 shrink-0 text-red" />
-          <p class="text-[13px] leading-5 text-ink-2">
+          <p class="text-[15px] leading-[23px] text-ink-2">
             Rotating doubles is the only format today. More social formats are on the way.
           </p>
         </div>
       </article>
     </div>
-    <p class="text-[13px] leading-5 text-ink-3">
+    <p class="text-[15px] leading-[23px] text-ink-3">
       Made for small groups: two courts at the park, a roll-up of twelve, or a club night with a
       whiteboard in the corner. One person runs the session on their phone; players never need an
       account.
@@ -177,7 +180,7 @@ import { links, site, socialFeatures } from '../../config';
         </span>
         <div class="flex flex-col gap-1">
           <h2 id="data-heading" class="text-[16px] font-bold leading-6 text-ink">Your sessions stay on your device</h2>
-          <p class="max-w-prose text-[14px] leading-[22px] text-ink-2">
+          <p class="max-w-prose text-[15px] leading-[23px] text-ink-2">
             No analytics, no accounts and no network calls in normal use. Ko-fi is an external,
             voluntary donation that unlocks nothing in the app.
           </p>

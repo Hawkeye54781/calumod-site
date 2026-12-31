@@ -11,6 +11,10 @@ import { site } from '../config';
       © {new Date().getFullYear()} {site.name} · No analytics, no cookies
     </p>
     <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px]">
+      <a href={site.linkedin} target="_blank" rel="noopener noreferrer me" class="foot-link inline-flex items-center gap-1">
+        LinkedIn
+        <Icon name="arrow-up-right" size={14} />
+      </a>
       <a href={site.github} target="_blank" rel="noopener noreferrer" class="foot-link inline-flex items-center gap-1">
         GitHub
         <Icon name="arrow-up-right" size={14} />

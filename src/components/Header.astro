@@ -3,7 +3,10 @@ import Icon from './Icon.astro';
 import { nav, site } from '../config';
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(href);
+const isCurrent = (href: string) => {
+  if (href === '/#apps') return path === '/';
+  return path === href || path.startsWith(href);
+};
 ---
 
 <header class="sticky top-0 z-40 border-b-2 border-edge bg-void/95 backdrop-blur-sm">
@@ -18,16 +21,26 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
         ></span>
         <span class="font-display text-[12px] leading-none sm:text-[13px]">{site.brand}</span>
       </a>
-      <a
-        href={site.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-blue btn-sm sm:hidden"
-        aria-label="Calum on GitHub (opens in a new tab)"
-      >
-        <Icon name="github" size={16} />
-        <span>GitHub</span>
-      </a>
+      <div class="flex items-center gap-2 sm:hidden">
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-quiet btn-sm"
+          aria-label="Calum on GitHub (opens in a new tab)"
+        >
+          <Icon name="github" size={16} />
+        </a>
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer me"
+          class="btn btn-blue btn-sm"
+          aria-label="Calum on LinkedIn (opens in a new tab)"
+        >
+          <Icon name="linkedin" size={16} />
+        </a>
+      </div>
     </div>
 
     <nav aria-label="Main" class="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-1.5">
@@ -45,15 +58,27 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       }
     </nav>
 
-    <a
-      href={site.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-blue btn-sm hidden sm:inline-flex"
-    >
-      <Icon name="github" size={16} />
-      <span>GitHub</span>
-      <span class="sr-only">(opens in a new tab)</span>
-    </a>
+    <div class="hidden items-center gap-2 sm:flex">
+      <a
+        href={site.linkedin}
+        target="_blank"
+        rel="noopener noreferrer me"
+        class="btn btn-blue btn-sm"
+      >
+        <Icon name="linkedin" size={16} />
+        <span>LinkedIn</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <a
+        href={site.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-quiet btn-sm"
+      >
+        <Icon name="github" size={16} />
+        <span>GitHub</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
   </div>
 </header>

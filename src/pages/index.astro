@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { site, starters } from '../config';
+import { apps, moreWork, site } from '../config';
 
 const toneText: Record<string, string> = {
   green: 'text-green',
@@ -44,86 +44,124 @@ const toolbox = ['TypeScript', 'React', 'Astro', 'Capacitor', 'Supabase', 'Tailw
           >
             Calum O'Donoghue
           </h1>
-          <p class="mt-2 text-[15px] leading-[22px] text-ink-2 sm:text-base sm:leading-6">
+          <p class="mt-2 text-[16px] leading-[24px] text-ink-2">
             Software engineer building offline-first, account-free apps for small groups.
           </p>
         </div>
       </div>
 
-      <div class="flex flex-col gap-2 border-t-2 border-edge pt-3 sm:flex-row">
-        <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn btn-blue flex-1">
-          <Icon name="github" size={18} />
-          <span>GitHub</span>
-          <Icon name="arrow-up-right" size={16} />
+      <a href="#apps" class="btn btn-green w-full">
+        <span>Browse the apps</span>
+        <Icon name="arrow-down-circle" size={18} />
+      </a>
+
+      <div class="grid grid-cols-3 gap-2 border-t-2 border-edge pt-3">
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer me" class="btn btn-blue btn-sm">
+          <Icon name="linkedin" size={15} />
+          <span>LinkedIn</span>
           <span class="sr-only">(opens in a new tab)</span>
         </a>
-        <a href={site.kofi} target="_blank" rel="noopener noreferrer" class="btn btn-green flex-1">
-          <Icon name="coffee" size={18} />
-          <span>Support on Ko-fi</span>
-          <Icon name="arrow-up-right" size={16} />
+        <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn btn-quiet btn-sm">
+          <Icon name="github" size={15} />
+          <span>GitHub</span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <a href={site.kofi} target="_blank" rel="noopener noreferrer" class="btn btn-quiet btn-sm">
+          <Icon name="coffee" size={15} />
+          <span>Ko-fi</span>
           <span class="sr-only">(opens in a new tab)</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Professor dialogue box -->
-  <section aria-labelledby="pick-a-starter">
+  <!-- Projects: one consolidated list, no category card in front of the apps -->
+  <section id="apps" aria-labelledby="apps-heading" class="flex scroll-mt-24 flex-col gap-3">
     <div class="card flex flex-col gap-1.5 p-4 sm:p-5">
       <div class="flex items-center justify-between gap-3">
-        <h2 id="pick-a-starter" class="font-display text-[18px] leading-6 text-ink">Pick a starter</h2>
+        <h2 id="apps-heading" class="font-display text-[18px] leading-6 text-ink">Projects</h2>
         <Icon name="arrow-down-circle" size={22} class="shrink-0 text-green" />
       </div>
-      <p class="max-w-prose text-[15px] leading-[22px] text-ink">
-        Three capsules sit on the table. Pick one to browse the apps I've built, or jump straight
-        to Net Social and Net Ranker.
+      <p class="max-w-prose text-[16px] leading-[24px] text-ink">
+        Three apps for small groups and clubs. Pick one to open it, or see what is coming.
       </p>
     </div>
-  </section>
 
-  <!-- Three starter capsules -->
-  <section aria-label="Portfolio starters" class="grid items-stretch gap-4 md:grid-cols-3">
-    {
-      starters.map((s) => (
-        <a href={s.href} class="card card-hover flex h-full flex-col gap-3 p-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="num">{s.num}</span>
-            <span class={`pill ${pillClass[s.tone]}`}>
-              <Icon name={s.icon} size={14} />
-              {s.pill}
-            </span>
-          </div>
-
-          <div class="flex items-center gap-3 md:flex-col md:items-start">
-            <img src={s.img} alt={s.alt} width="64" height="64" class="sprite" loading="lazy" />
-            <div class="flex flex-col gap-1.5">
-              <h3 class={`font-display text-[18px] leading-6 lg:text-[20px] ${toneText[s.tone]}`}>
-                {s.title}
-              </h3>
-              <p class="text-[14px] leading-[21px] text-ink">{s.body}</p>
+    <div class="grid items-stretch gap-4 md:grid-cols-3">
+      {
+        apps.map((app) => (
+          <a
+            href={app.href}
+            target={app.external ? '_blank' : undefined}
+            rel={app.external ? 'noopener noreferrer' : undefined}
+            class="card card-hover flex h-full flex-col gap-3 p-4"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="num">{app.num}</span>
+              <span class={`pill ${pillClass[app.tone]}`}>
+                <Icon name={app.icon} size={14} />
+                {app.pill}
+              </span>
             </div>
-          </div>
 
-          <div class={`mt-auto flex items-center justify-between gap-2 pt-1 text-[14px] font-semibold ${toneText[s.tone]}`}>
-            <span>{s.action}</span>
-            <Icon name="arrow-right" size={18} />
-          </div>
-        </a>
-      ))
-    }
+            <div class="flex items-center gap-3 md:flex-col md:items-start">
+              <img src={app.img} alt={app.alt} width="64" height="64" class="sprite" loading="lazy" />
+              <div class="flex flex-col gap-1.5">
+                <h3 class={`font-display text-[18px] leading-6 lg:text-[20px] ${toneText[app.tone]}`}>
+                  {app.name}
+                </h3>
+                <p class="text-[15px] leading-[22px] text-ink">{app.body}</p>
+              </div>
+            </div>
+
+            <div class={`mt-auto flex items-center justify-between gap-2 pt-1 text-[14px] font-semibold ${toneText[app.tone]}`}>
+              <span>{app.cta}</span>
+              <Icon name={app.external ? 'arrow-up-right' : 'arrow-right'} size={18} />
+              {app.external && <span class="sr-only">(opens in a new tab)</span>}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="card divide-y-2 divide-edge">
+      <p class="px-4 pb-3 pt-4 text-[13px] font-semibold uppercase tracking-[0.3px] text-ink-3 sm:px-5">
+        Other projects
+      </p>
+      {
+        moreWork.map((item) => (
+          <article class="flex flex-col gap-1.5 p-4 sm:p-5">
+            <h3 class="text-[16px] font-bold leading-6 text-ink">{item.name}</h3>
+            <p class="tag text-green">{item.tag}</p>
+            <p class="text-[15px] leading-[23px] text-ink-2">{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
   <!-- About -->
-  <section aria-labelledby="about-heading">
+  <section id="about" aria-labelledby="about-heading">
     <div class="card grid gap-5 p-4 sm:p-5 md:grid-cols-[1.5fr_1fr] md:gap-8">
       <div class="flex flex-col gap-2">
-        <h2 id="about-heading" class="font-display text-[16px] leading-6 text-ink">About the lab</h2>
-        <p class="text-[15px] leading-[23px] text-ink-2">
+        <h2 id="about-heading" class="font-display text-[16px] leading-6 text-ink">About</h2>
+        <p class="text-[16px] leading-[24px] text-ink-2">
           I'm Calum O'Donoghue, a software engineer. I build small, focused apps: Net Social for
           social tennis nights, Net Rank Builder for club rankings and court booking, and Net
           Ranker for local-first ladders and leagues. This site is hand-built with Astro and keeps
           no trackers of its own.
         </p>
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer me"
+          class="btn btn-blue btn-sm mt-1 self-start"
+        >
+          <Icon name="linkedin" size={15} />
+          <span>Connect on LinkedIn</span>
+          <Icon name="arrow-up-right" size={15} />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
       </div>
       <div class="flex flex-col gap-3">
         <h3 class="font-display text-[12px] leading-5 tracking-wide text-ink-3">TOOLBOX</h3>
