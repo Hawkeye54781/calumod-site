@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found — Calum O'Donoghue" description="That page does not exist." noindex>
+  <section class="card flex flex-col items-center gap-4 px-4 py-12 text-center">
+    <img
+      src="/images/capsule-fire.jpg"
+      alt=""
+      width="80"
+      height="80"
+      class="sprite sprite-lg"
+    />
+    <h1 class="font-display text-[28px] leading-tight text-ink">404 — Wild encounter</h1>
+    <p class="max-w-md text-[15px] leading-[23px] text-ink-2">
+      That page doesn't exist. Head back to the Starter Lab and pick a capsule.
+    </p>
+    <a href="/" class="btn btn-green">
+      <Icon name="arrow-left" size={16} />
+      <span>Back to Starter Lab</span>
+    </a>
+  </section>
+</Base>

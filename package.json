@@ -1,0 +1,19 @@
+{
+  "name": "calumod-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "npm run build && node scripts/check.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.1.0"
+  }
+}

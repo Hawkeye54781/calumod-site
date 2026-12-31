@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../config';
+
+const features = [
+  {
+    icon: 'layers',
+    title: 'Player-first ladders',
+    body: 'Enter your name once, then create or join ladders by invite code. One device can hold several ladders, each with its own sport category.',
+  },
+  {
+    icon: 'repeat',
+    title: 'Confirmed results',
+    body: 'A recorded match is pending until your opponent confirms it. Only then does it count towards the ladder, so one person cannot move the table alone.',
+  },
+  {
+    icon: 'history',
+    title: 'Round-robin leagues',
+    body: 'Strava-style leagues with start and end dates and tables. Players join before the start, then record matches while the league is active.',
+  },
+  {
+    icon: 'globe',
+    title: 'Sync without a server',
+    body: 'Devices swap signed, encrypted bundles directly over the local network, with an optional ciphertext-only home hub as a fallback seed.',
+  },
+  {
+    icon: 'lock',
+    title: 'Private by design',
+    body: 'Sync bundles are sealed with AES-256-GCM using the invite code, state is locked behind the Android Keystore, and moving to a new phone uses a passphrase-protected transfer code.',
+  },
+  {
+    icon: 'badge-check',
+    title: 'Racket sports',
+    body: 'Tennis (Singles and Doubles), Padel, Pickleball, Squash, Badminton and Table Tennis are supported as ladder categories from the start.',
+  },
+] as const;
+---
+
+<Base
+  title="Net Ranker — coming soon"
+  description="Net Ranker is a local-first, account-free peer-to-peer ladder and round-robin app for tennis and racket sports. Coming soon."
+>
+  <section aria-labelledby="ranker-title">
+    <div class="card flex flex-col gap-4 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-3">
+        <span class="num">#003</span>
+        <span class="pill pill-red">
+          <Icon name="flame" size={14} />
+          Fire · Coming soon
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <img
+          src="/images/capsule-fire.jpg"
+          alt="Ruby Fire-type capsule representing Net Ranker"
+          width="80"
+          height="80"
+          class="sprite sprite-lg"
+        />
+        <div class="flex flex-col gap-1.5">
+          <h1 id="ranker-title" class="font-display text-[26px] leading-[1.2] text-red sm:text-[34px]">
+            Net Ranker
+          </h1>
+          <p class="max-w-prose text-[15px] leading-[22px] text-ink sm:text-base sm:leading-6">
+            Local-first, account-free ladder and round-robin leagues for tennis and racket sports.
+          </p>
+        </div>
+      </div>
+
+      <dl class="grid grid-cols-3 gap-2 border-t-2 border-edge pt-3">
+        <div class="stat">
+          <dt>Status</dt>
+          <dd>In development</dd>
+        </div>
+        <div class="stat">
+          <dt>Sync</dt>
+          <dd>P2P</dd>
+        </div>
+        <div class="stat">
+          <dt>Account</dt>
+          <dd>Not needed</dd>
+        </div>
+      </dl>
+
+      <div class="flex flex-col items-start gap-2">
+        <a href="/apps/" class="btn btn-quiet">
+          <Icon name="arrow-left" size={16} />
+          <span>Back to apps</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ranker-features" class="flex flex-col gap-3">
+    <h2 id="ranker-features" class="font-display text-[18px] leading-6 text-ink">What it will do</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((f) => (
+          <article class="card flex flex-col gap-2.5 p-4">
+            <span class="icon-tile icon-tile-red">
+              <Icon name={f.icon} size={18} />
+            </span>
+            <h3 class="text-[16px] font-bold leading-6 text-ink">{f.title}</h3>
+            <p class="text-[14px] leading-[22px] text-ink-2">{f.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="status-heading">
+    <div class="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div class="flex items-start gap-3">
+        <span class="icon-tile icon-tile-red">
+          <Icon name="timer" size={18} />
+        </span>
+        <div class="flex flex-col gap-1">
+          <h2 id="status-heading" class="text-[16px] font-bold leading-6 text-ink">Still in the workshop</h2>
+          <p class="max-w-prose text-[14px] leading-[22px] text-ink-2">
+            The ladder, league, sync and device-transfer code is written and covered by tests in
+            the repo. There is no public release or store listing yet — no release date to promise.
+          </p>
+        </div>
+      </div>
+      <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn btn-quiet btn-sm shrink-0">
+        <Icon name="github" size={16} />
+        <span>Follow on GitHub</span>
+        <Icon name="arrow-up-right" size={15} />
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </section>
+</Base>

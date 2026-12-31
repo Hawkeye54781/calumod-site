@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, starters } from '../config';
+
+const toneText: Record<string, string> = {
+  green: 'text-green',
+  blue: 'text-blue',
+  red: 'text-red',
+};
+const pillClass: Record<string, string> = {
+  green: 'pill-green',
+  blue: 'pill-blue',
+  red: 'pill-red',
+};
+
+const toolbox = ['TypeScript', 'React', 'Astro', 'Capacitor', 'Supabase', 'Tailwind CSS', 'Android'];
+---
+
+<Base>
+  <!-- Trainer card -->
+  <section aria-labelledby="trainer-name">
+    <div class="card flex flex-col gap-4 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-3">
+        <span class="pill pill-green">
+          <Icon name="badge-check" size={14} />
+          Software engineer
+        </span>
+        <span class="font-display text-[10px] tracking-wide text-ink-3">CALUMOD.IE</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <img
+          src="/images/trainer.jpg"
+          alt="Pixel-art portrait of Calum O'Donoghue"
+          width="80"
+          height="80"
+          class="sprite sprite-lg"
+        />
+        <div class="min-w-0">
+          <h1
+            id="trainer-name"
+            class="font-display text-[22px] leading-[1.25] text-ink sm:text-[34px] sm:leading-[1.15]"
+          >
+            Calum O'Donoghue
+          </h1>
+          <p class="mt-2 text-[15px] leading-[22px] text-ink-2 sm:text-base sm:leading-6">
+            Software engineer building offline-first, account-free apps for small groups.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 border-t-2 border-edge pt-3 sm:flex-row">
+        <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn btn-blue flex-1">
+          <Icon name="github" size={18} />
+          <span>GitHub</span>
+          <Icon name="arrow-up-right" size={16} />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+        <a href={site.kofi} target="_blank" rel="noopener noreferrer" class="btn btn-green flex-1">
+          <Icon name="coffee" size={18} />
+          <span>Support on Ko-fi</span>
+          <Icon name="arrow-up-right" size={16} />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professor dialogue box -->
+  <section aria-labelledby="pick-a-starter">
+    <div class="card flex flex-col gap-1.5 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="pick-a-starter" class="font-display text-[18px] leading-6 text-ink">Pick a starter</h2>
+        <Icon name="arrow-down-circle" size={22} class="shrink-0 text-green" />
+      </div>
+      <p class="max-w-prose text-[15px] leading-[22px] text-ink">
+        Three capsules sit on the table. Pick one to browse the apps I've built, or jump straight
+        to Net Social and Net Ranker.
+      </p>
+    </div>
+  </section>
+
+  <!-- Three starter capsules -->
+  <section aria-label="Portfolio starters" class="grid items-stretch gap-4 md:grid-cols-3">
+    {
+      starters.map((s) => (
+        <a href={s.href} class="card card-hover flex h-full flex-col gap-3 p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="num">{s.num}</span>
+            <span class={`pill ${pillClass[s.tone]}`}>
+              <Icon name={s.icon} size={14} />
+              {s.pill}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3 md:flex-col md:items-start">
+            <img src={s.img} alt={s.alt} width="64" height="64" class="sprite" loading="lazy" />
+            <div class="flex flex-col gap-1.5">
+              <h3 class={`font-display text-[18px] leading-6 lg:text-[20px] ${toneText[s.tone]}`}>
+                {s.title}
+              </h3>
+              <p class="text-[14px] leading-[21px] text-ink">{s.body}</p>
+            </div>
+          </div>
+
+          <div class={`mt-auto flex items-center justify-between gap-2 pt-1 text-[14px] font-semibold ${toneText[s.tone]}`}>
+            <span>{s.action}</span>
+            <Icon name="arrow-right" size={18} />
+          </div>
+        </a>
+      ))
+    }
+  </section>
+
+  <!-- About -->
+  <section aria-labelledby="about-heading">
+    <div class="card grid gap-5 p-4 sm:p-5 md:grid-cols-[1.5fr_1fr] md:gap-8">
+      <div class="flex flex-col gap-2">
+        <h2 id="about-heading" class="font-display text-[16px] leading-6 text-ink">About the lab</h2>
+        <p class="text-[15px] leading-[23px] text-ink-2">
+          I'm Calum O'Donoghue, a software engineer. I build small, focused apps: Net Social for
+          social tennis nights, Net Rank Builder for club rankings and court booking, and Net
+          Ranker for local-first ladders and leagues. This site is hand-built with Astro and keeps
+          no trackers of its own.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <h3 class="font-display text-[12px] leading-5 tracking-wide text-ink-3">TOOLBOX</h3>
+        <ul class="flex flex-wrap gap-2">
+          {
+            toolbox.map((tool) => (
+              <li class="rounded-md border border-edge bg-panel-2 px-2.5 py-1 text-[13px] font-semibold text-ink-2">
+                {tool}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

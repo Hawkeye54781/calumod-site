@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config';
+---
+
+<footer class="mx-auto w-full max-w-5xl px-4 pb-5">
+  <div
+    class="flex flex-col items-center justify-between gap-3 rounded-xl border-2 border-edge-light bg-panel-4 px-4 py-3 text-center sm:flex-row sm:text-left"
+  >
+    <p class="text-[13px] leading-5 text-ink-2">
+      © {new Date().getFullYear()} {site.name} · No analytics, no cookies
+    </p>
+    <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px]">
+      <a href={site.github} target="_blank" rel="noopener noreferrer" class="foot-link inline-flex items-center gap-1">
+        GitHub
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+      <a href={site.kofi} target="_blank" rel="noopener noreferrer" class="foot-link inline-flex items-center gap-1">
+        Ko-fi
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+      <a href="/privacy/" class="foot-link">Privacy</a>
+      <span class="font-display text-[10px] tracking-wide text-ink-3" aria-hidden="true">LV.99</span>
+    </nav>
+  </div>
+</footer>
