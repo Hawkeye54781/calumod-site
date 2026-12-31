@@ -99,6 +99,12 @@ for (const url of [
 ]) {
   if (!social.includes(url)) errors.push(`net-social/index.html: missing "${url}"`);
 }
+if (
+  social.indexOf('https://groups.google.com/g/net-social-testing') >
+  social.indexOf('https://play.google.com/apps/testing/io.github.hawkeye54781.netsocial')
+) {
+  errors.push('net-social/index.html: tell users to join the Google Group before the Play opt-in link');
+}
 const privacy = read('privacy/index.html');
 for (const needle of ['Google Play Billing', 'Stripe Checkout', 'Resend', 'Ko-fi', 'local storage']) {
   if (!privacy.includes(needle)) errors.push(`privacy/index.html: missing disclosure "${needle}"`);
