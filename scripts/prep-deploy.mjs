@@ -34,6 +34,7 @@ writeFileSync(
     `export default {\n` +
     `  async fetch(request, env) {\n` +
     `    const url = new URL(request.url);\n` +
+    '    if (url.hostname.startsWith(\'www.\')) return Response.redirect(`https://${url.hostname.slice(4)}${url.pathname}${url.search}`, 308);\n' +
     `    if (url.pathname.startsWith('/net-social/api/')) return licence.fetch(request, env);\n` +
     `    return env.ASSETS.fetch(request);\n` +
     `  },\n` +

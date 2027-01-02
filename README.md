@@ -25,7 +25,7 @@ npm run test      # build + scripts/check.mjs (routes, links, copy guards)
 
 ## Deploy
 
-One Cloudflare Worker (`calumod`, currently previewed at `https://calumod.calumod21.workers.dev`)
+One Cloudflare Worker (`calumod`, live at `https://calumod.com`, `www` 308-redirects to apex)
 serves this site, the Net Social PWA at `/net-social/app/`, and the licence API at
 `/net-social/api/*` (source: `../net-social/workers/licence/`).
 
@@ -37,8 +37,9 @@ npm run deploy        # prep:deploy + wrangler deploy (needs Cloudflare auth)
 Secret bindings set once with `wrangler secret put`: `STRIPE_SECRET_KEY`, `LICENCE_PRIVATE_KEY`,
 `RESEND_API_KEY`. Non-secret vars (Stripe price ids, `VISIBLE_PRODUCTS`) live in `wrangler.toml`.
 
-`SITE_URL` in `src/config.ts` is `https://calumod.com`; all internal links are root-relative so the
-site works from the workers.dev URL until the custom domain is attached.
+`SITE_URL` in `src/config.ts` is `https://calumod.com`; all internal links are root-relative.
+`calumod.ie` will become the main domain once approved (swap `SITE_URL`, add it as a custom
+domain, redirect `.com` to `.ie`).
 
 ## Editing content
 

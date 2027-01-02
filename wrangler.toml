@@ -1,13 +1,17 @@
 name = "calumod"
 main = ".deploy/worker.js"
 compatibility_date = "2026-12-31"
+routes = [
+  { pattern = "calumod.com", custom_domain = true },
+  { pattern = "www.calumod.com", custom_domain = true },
+]
 
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
-run_worker_first = ["/net-social/api/*"]
+run_worker_first = true
 
 [vars]
 STRIPE_PRICE_SKILL_GRADING = "price_1UsibiAUDcbuwAD4LFsO8JTG"
