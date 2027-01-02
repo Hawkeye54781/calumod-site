@@ -91,11 +91,6 @@ export const apps = [
 // Other projects — kept separate from the three product cards.
 export const moreWork = [
   {
-    name: 'Avenue GP',
-    tag: 'Client site · Astro + Tailwind',
-    body: 'Static website for a general practice in Carrickmacross: services, news, patient information and online payments, with content edited by staff through Pages CMS.',
-  },
-  {
     name: 'Storm UI',
     tag: 'Experiment · React + Three.js',
     body: 'A weather HUD experiment: a 3D weather scene with hourly and daily forecasts from Open-Meteo, built as an installable PWA.',

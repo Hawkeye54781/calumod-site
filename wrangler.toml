@@ -14,6 +14,6 @@ not_found_handling = "404-page"
 run_worker_first = true
 
 [vars]
-STRIPE_PRICE_SKILL_GRADING = "price_1UsibiAUDcbuwAD4LFsO8JTG"
-STRIPE_PRICE_ALL_ADDONS = "price_1UsibjAUDcbuwAD45GWXPQck"
+STRIPE_PRICE_SKILL_GRADING = "price_1UtY72AUDcbuwAD4GS49vtrA"
+STRIPE_PRICE_ALL_ADDONS = "price_1UtY73AUDcbuwAD4D49JAkTx"
 VISIBLE_PRODUCTS = "skill_grading"
