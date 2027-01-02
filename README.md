@@ -35,7 +35,7 @@ npm run deploy        # prep:deploy + wrangler deploy (needs Cloudflare auth)
 ```
 
 Secret bindings set once with `wrangler secret put`: `STRIPE_SECRET_KEY`, `LICENCE_PRIVATE_KEY`,
-`RESEND_API_KEY`. Non-secret vars (Stripe price ids, `VISIBLE_PRODUCTS`) live in `wrangler.toml`.
+`RESEND_API_KEY`. Non-secret vars (live Stripe price ids, `VISIBLE_PRODUCTS`, `RESEND_FROM`) live in `wrangler.toml`.
 
 `SITE_URL` in `src/config.ts` is `https://calumod.com`; all internal links are root-relative.
 `calumod.ie` will become the main domain once approved (swap `SITE_URL`, add it as a custom

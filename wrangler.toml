@@ -17,3 +17,4 @@ run_worker_first = true
 STRIPE_PRICE_SKILL_GRADING = "price_1UtY72AUDcbuwAD4GS49vtrA"
 STRIPE_PRICE_ALL_ADDONS = "price_1UtY73AUDcbuwAD4D49JAkTx"
 VISIBLE_PRODUCTS = "skill_grading"
+RESEND_FROM = "Net Social <licences@calumod.com>"
