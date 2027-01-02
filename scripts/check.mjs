@@ -22,6 +22,11 @@ const expectedFiles = [
   'images/capsule-grass.jpg',
   'images/capsule-fire.jpg',
   'images/capsule-water.jpg',
+  'og-net-social.png',
+  'images/net-social-home.webp',
+  'images/net-social-live.webp',
+  'images/net-social-grading.webp',
+  'images/net-social-data.webp',
 ];
 for (const file of expectedFiles) {
   if (!existsSync(join(DIST, file))) errors.push(`missing expected file: dist/${file}`);
@@ -96,6 +101,8 @@ for (const url of [
   'https://ko-fi.com/calumod21',
   '1.99',
   'More social formats are on the way',
+  'og-net-social.png',
+  'net-social-live.webp',
 ]) {
   if (!social.includes(url)) errors.push(`net-social/index.html: missing "${url}"`);
 }
@@ -110,7 +117,7 @@ for (const needle of ['Google Play Billing', 'Stripe Checkout', 'Resend', 'Ko-fi
   if (!privacy.includes(needle)) errors.push(`privacy/index.html: missing disclosure "${needle}"`);
 }
 const robots = read('robots.txt');
-if (!robots.includes('Sitemap: https://calumod.ie/sitemap-index.xml')) {
+if (!robots.includes('Sitemap: https://calumod.com/sitemap-index.xml')) {
   errors.push('robots.txt: missing sitemap pointer');
 }
 

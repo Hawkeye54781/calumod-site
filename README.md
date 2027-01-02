@@ -1,4 +1,4 @@
-# calumod.ie — Calum O'Donoghue portfolio
+# calumod.com — Calum O'Donoghue portfolio
 
 Personal site for Calum O'Donoghue: a living CV plus the home of **Net Social** and
 **Net Ranker**. Static Astro + Tailwind 4, no JS framework, no analytics, no cookies.
@@ -37,7 +37,7 @@ npm run deploy        # prep:deploy + wrangler deploy (needs Cloudflare auth)
 Secret bindings set once with `wrangler secret put`: `STRIPE_SECRET_KEY`, `LICENCE_PRIVATE_KEY`,
 `RESEND_API_KEY`. Non-secret vars (Stripe price ids, `VISIBLE_PRODUCTS`) live in `wrangler.toml`.
 
-`SITE_URL` in `src/config.ts` is `https://calumod.ie`; all internal links are root-relative so the
+`SITE_URL` in `src/config.ts` is `https://calumod.com`; all internal links are root-relative so the
 site works from the workers.dev URL until the custom domain is attached.
 
 ## Editing content

@@ -1,6 +1,6 @@
 // Single place for URLs and identity. All internal links are root-relative so the
-// site works from a workers.dev URL today and from calumod.ie later.
-export const SITE_URL = 'https://calumod.ie';
+// site works from a workers.dev URL today and from calumod.com once the domain is attached.
+export const SITE_URL = 'https://calumod.com';
 
 export const site = {
   name: "Calum O'Donoghue",
